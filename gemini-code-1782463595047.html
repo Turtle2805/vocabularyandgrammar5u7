@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - Chủ Đề Food & Grammar Quantifiers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #8854C0;
+            --secondary-bg: #FDCB6E;
+            --accent-bg: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --text-color: #2d3436;
+        }
+
+        * { box-sizing: border-box; font-family: 'Nunito', 'Quicksand', sans-serif; }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #ff7675);
+            background-size: 400% 400%;
+            animation: loangMauNen 14s ease infinite;
+            min-height: 100vh;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes loangMauNen {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Họa tiết thức ăn lơ lửng chuyển động mượt mà trên nền */
+        .bg-food-patterns {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 100 100"><text y="30" x="10" font-size="22">🍲</text><text y="85" x="70" font-size="24">🍋</text><text y="40" x="75" font-size="22">🥩</text><text y="90" x="15" font-size="24">蛋</text></svg>');
+            background-size: 150px 150px;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            animation: bayBongHọaTiet 28s linear infinite;
+        }
+
+        @keyframes bayBongHọaTiet {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 150px 300px; }
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed #dfe6e9;
+            padding-bottom: 15px;
+        }
+
+        .badge-teacher {
+            font-size: 1em;
+            color: #6c5ce7;
+            font-weight: 800;
+            background: #f1f2f6;
+            padding: 6px 18px;
+            border-radius: 14px;
+            display: inline-block;
+            border: 2px dashed #a29bfe;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 3px dashed #f59f00;
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 1em;
+            color: #856404;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(245, 159, 0, 0.08);
+        }
+
+        .exercise-header {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 6px solid #2e7d32;
+            font-size: 1.15em;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 3px solid #f1f2f6;
+            transition: all 0.3s ease;
+        }
+        .card:hover { border-color: #a29bfe; transform: translateY(-2px); }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #2d3436;
+            line-height: 1.5;
+        }
+
+        .options-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media(min-width: 600px) {
+            .options-layout { grid-template-columns: 1fr 1fr; }
+        }
+
+        .btn-opt {
+            padding: 15px 18px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.02em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 0 #b2bec3;
+            background: #f1f2f6;
+            text-align: left;
+            color: #2d3436;
+            line-height: 1.4;
+        }
+        .btn-opt:hover {
+            transform: scale(1.015);
+            background: #ffeaa7;
+            box-shadow: 0 5px 0 #fdcb6e;
+        }
+        .btn-opt:active { transform: translateY(5px); box-shadow: none !important; }
+
+        .btn-opt.correct {
+            background: var(--correct) !important;
+            color: white !important;
+            box-shadow: 0 5px 0 #00b894 !important;
+        }
+        .btn-opt.wrong {
+            background: var(--wrong) !important;
+            color: white !important;
+            box-shadow: 0 5px 0 #d63031 !important;
+            animation: rungGiat 0.4s ease;
+        }
+
+        @keyframes rungGiat {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .explanation-panel {
+            display: none;
+            margin-top: 15px;
+            padding: 18px;
+            background: #f8f9fa;
+            border-left: 6px solid #00b894;
+            border-radius: 14px;
+            font-size: 0.98em;
+            line-height: 1.7;
+            color: #2d3436;
+            animation: haCanh 0.4s ease;
+        }
+
+        @keyframes haCanh { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sticky-submit-bar {
+            position: sticky;
+            bottom: 15px;
+            background: rgba(255,255,255,0.96);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.06);
+            z-index: 10;
+            margin-top: 40px;
+        }
+
+        .btn-submit-all {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #4834d4;
+            transition: all 0.2s;
+        }
+        .btn-submit-all:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        .btn-submit-all:active { transform: translateY(6px); box-shadow: none; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-box {
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: modalHienRa 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes modalHienRa { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .modal-box h2 { font-size: 2.2em; color: #6c5ce7; margin-top: 0; }
+        .modal-box p { font-size: 1.15em; font-weight: 700; color: #353b48; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="bg-food-patterns"></div>
+
+<div class="container">
+    <header>
+        <div class="badge-teacher">Giáo viên tạo: Ms Lê Hằng English</div>
+    </header>
+
+    <div class="alert-box">
+        ⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️<br><br>
+        Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+        Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+        <strong>* Kéo tới đâu, làm tới đó! *</strong>
+    </div>
+
+    <div id="quiz-load-zone"></div>
+
+    <div class="sticky-submit-bar">
+        <button class="btn-submit-all" onclick="nopBaiVaChamDiem()">Nộp Bài Xem Tổng Kết Điểm 🌟</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="result-overlay">
+    <div class="modal-box">
+        <h2>Kết Quả Bài Làm Của Con</h2>
+        <p id="txt-diem" style="font-size: 1.6em; color: #6c5ce7; font-weight: 800;"></p>
+        <p id="txt-nhan-xet"></p>
+        <button class="btn-submit-all" onclick="location.reload()" style="font-size: 1.1em; padding: 12px; margin-top: 15px;">LÀM LẠI BÀI TẬP</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+    // Cơ sở dữ liệu 115 câu hỏi chính xác từ Exercise 3 tới Exercise 9
+    const questionsRawData = [
+        // Exercise 3
+        {ex: "Exercise 3: Choose the best answer", q: "1. My favourite ____ is “bún bò”.", opts: ["dish", "chicken", "biscuits", "“bánh xèo”"], ans: "dish", tag: "Món ăn yêu thích của tôi là bún bò.", hint: "Danh từ 'dish' nghĩa là món ăn nói chung, thích hợp đi với tên món cụ thể phía sau."},
+        {ex: "Exercise 3: Choose the best answer", q: "2. Pour two ____ of water in the pot and boil.", opts: ["dishes", "cups", "litres", "glasses"], ans: "litres", tag: "Đổ hai lít nước vào nồi và đun sôi.", hint: "Đơn vị đo chất lỏng số lượng lớn dùng cho nấu ăn phổ biến trong nồi là 'litres' (lít)."},
+        {ex: "Exercise 3: Choose the best answer", q: "3. There isn’t any rice left, but we can have ____ instead.", opts: ["noodles", "flour", "sugar", "pepper"], ans: "noodles", tag: "Không còn chút cơm nào cả, nhưng chúng ta có thể ăn mì thay thế.", hint: "Mì là món ăn tinh bột thay thế trực tiếp phù hợp nhất cho cơm."},
+        {ex: "Exercise 3: Choose the best answer", q: "4. She wants to buy a ____ of tomatoes and two cabbages.", opts: ["litre", "bottle", "glass", "kilo"], ans: "kilo", tag: "Cô ấy muốn mua một cân cà chua và hai cây bắp cải.", hint: "Đơn vị đo khối lượng của hoa quả, rau củ đếm được/không đếm được như cà chua là 'kilo'."},
+        {ex: "Exercise 3: Choose the best answer", q: "5. The ____ for beef noodle soup is made by stewing beef bones in a large pot.", opts: ["sauce", "broth", "sausage", "butter"], ans: "broth", tag: "Nước dùng của món bún bò được làm bằng cách ninh xương bò trong một chiếc nồi lớn.", hint: "'Broth' nghĩa là nước dùng/nước lèo hầm từ xương, đặc trưng của các món bún phở."},
+        {ex: "Exercise 3: Choose the best answer", q: "6. “Phở” is a special kind of ____ Vietnamese dish.", opts: ["favourite", "juicy", "common", "traditional"], ans: "traditional", tag: "“Phở” là một loại món ăn truyền thống đặc biệt của Việt Nam.", hint: "'Traditional dish' là cụm từ chỉ món ăn truyền thống mang đậm bản sắc văn hóa quốc gia."},
+        {ex: "Exercise 3: Choose the best answer", q: "7. You should ____ the best kind of rice to make noodles.", opts: ["fry", "use", "order", "stew"], ans: "use", tag: "Bạn nên sử dụng loại gạo tốt nhất để làm bánh phở/mì.", hint: "Động từ 'use' mang ý nghĩa là sử dụng một nguyên liệu đầu vào để chế biến món ăn."},
+        {ex: "Exercise 3: Choose the best answer", q: "8. I have two ____ of sugar and 200 grams of flour.", opts: ["tablespoons", "cans", "ingredients", "forks"], ans: "tablespoons", tag: "Tôi có hai thìa đường và 200 gam bột mì.", hint: "'Tablespoons' chỉ đơn vị đo lường nguyên liệu khô khi làm bánh bếp bánh (thìa canh lớn)."},
+        {ex: "Exercise 3: Choose the best answer", q: "9. There is a glass of ____ in the fridge.", opts: ["green teas", "winter melon juice", "fried tofu", "fish sauce"], ans: "winter melon juice", tag: "Có một cốc nước ép bí đao ở trong tủ lạnh.", hint: "Cốc ('a glass of') phải đi với danh từ thức uống dạng lỏng số ít không đếm được như 'winter melon juice'."},
+        {ex: "Exercise 3: Choose the best answer", q: "10. He sometimes has some bread and an ____ for breakfast.", opts: ["ant", "engineer", "omelette", "aircraft"], ans: "omelette", tag: "Thỉnh thoảng anh ấy ăn một ít bánh mì và một quả trứng ốp la cho bữa sáng.", hint: "'Omelette' (món trứng cuộn/ốp la) phù hợp đi với mạo từ 'an' và ngữ cảnh bữa ăn sáng."},
+        {ex: "Exercise 3: Choose the best answer", q: "11. Is winter melon juice your ____ drink?", opts: ["prepared", "traditional", "favourite", "fried"], ans: "favourite", tag: "Nước ép bí đao có phải là thức uống yêu thích của bạn không?", hint: "'Favourite drink' là cụm danh từ phổ biến chỉ đồ uống yêu thích hàng đầu của một ai đó."},
+        {ex: "Exercise 3: Choose the best answer", q: "12. Can you ____ kebab rice noodles?", opts: ["cook", "stew", "drink", "chop"], ans: "cook", tag: "Bạn có biết nấu món bún chả (kebab rice noodles) không?", hint: "Động từ tổng quát chỉ việc chế biến món ăn chín phức tạp là 'cook'."},
+        {ex: "Exercise 3: Choose the best answer", q: "13. Lemonade is a drink made with the juice of ____, water and sugar.", opts: ["lemons", "grapes", "oranges", "apples"], ans: "lemons", tag: "Nước chanh là loại thức uống được làm từ nước cốt chanh, nước và đường.", hint: "Lemonade bắt buộc phải làm từ quả chanh ('lemons')."},
+        {ex: "Exercise 3: Choose the best answer", q: "14. You put chicken bones and two ____ of water in the pot and boil.", opts: ["liters", "kilos", "cans", "tablespoons"], ans: "liters", tag: "Bạn cho xương gà và hai lít nước vào nồi rồi đun sôi.", hint: "Đo lường thể tích chất lỏng để nấu nước dùng cho nồi lớn dùng đơn vị 'liters'."},
+        {ex: "Exercise 3: Choose the best answer", q: "15. ____ is my favourite dish.", opts: ["Beef noodle soup", "tablespoon", "Fish sauce", "Teaspoon"], ans: "Beef noodle soup", tag: "Phở bò là món ăn yêu thích nhất của tôi.", hint: "Trong các phương án, chỉ có 'Beef noodle soup' (Phở bò) là một món ăn ('dish') hoàn chỉnh."},
+        {ex: "Exercise 3: Choose the best answer", q: "16. Spring rolls are often served with vegetables and ____.", opts: ["peanut", "beef noodle soup", "butter", "fish sauce"], ans: "fish sauce", tag: "Nem rán/chả giò thường được ăn kèm với rau và nước mắm.", hint: "Món nem truyền thống Việt Nam luôn được chấm kèm nước mắm pha ('fish sauce')."},
+        {ex: "Exercise 3: Choose the best answer", q: "17. You need eggs, sugar, flour, milk, and ____ to make pancakes.", opts: ["pepper", "salt", "chili", "butter"], ans: "butter", tag: "Bạn cần trứng, đường, bột mì, sữa và bơ để làm bánh kếp.", hint: "'Butter' (bơ) là nguyên liệu béo ngọt cơ bản đi cùng sữa, đường để làm các loại bánh tây."},
+        {ex: "Exercise 3: Choose the best answer", q: "18. Is there any meat ____ in the fridge?", opts: ["leave", "left", "leaving", "to leave"], ans: "left", tag: "Còn lại ít thịt nào trong tủ lạnh không?", hint: "Cấu trúc 'any + danh từ + left' mang ý nghĩa hỏi về lượng đồ ăn còn sót lại."},
+        {ex: "Exercise 3: Choose the best answer", q: "19. This restaurant ____ very delicious dishes such as beef noodle soup, snail rice noodles, and sweet gruel.", opts: ["uses", "drinks", "serves", "eats"], ans: "serves", tag: "Nhà hàng này phục vụ những món ăn rất ngon như bún bò, bún ốc và chè.", hint: "Động từ 'serves' chỉ hành động phục vụ đồ ăn thức uống của một nhà hàng thương mại."},
+        {ex: "Exercise 3: Choose the best answer", q: "20. Does she have ____ brothers or sisters?", opts: ["lots", "some", "any", "a lot"], ans: "any", tag: "Cô ấy có anh hay chị em nào không?", hint: "Sử dụng từ định lượng 'any' trong câu hỏi nghi vấn đối với danh từ đếm được số nhiều."},
+        {ex: "Exercise 3: Choose the best answer", q: "21. You need eggs, flour, sugar, milk, and butter ____ pancakes.", opts: ["make", "making", "makes", "to make"], ans: "to make", tag: "Bạn cần trứng, bột mì, đường, sữa và bơ để làm bánh kếp.", hint: "Sử dụng cấu trúc 'to + V-nguyên mẫu' dùng để biểu đạt mục đích của hành động hành vi."},
+        {ex: "Exercise 3: Choose the best answer", q: "22. Did she put a ____ of books on the shelf?", opts: ["lot", "lots", "many", "some"], ans: "lot", tag: "Có phải cô ấy đã xếp một lượng lớn sách lên trên giá không?", hint: "Cụm danh từ định lượng bắt buộc đi kèm mạo từ đứng trước: 'a lot of'."},
+        {ex: "Exercise 3: Choose the best answer", q: "23. I like coffee with ____ of milk.", opts: ["lot", "a", "many", "lots"], ans: "lots", tag: "Tôi thích cà phê có nhiều sữa.", hint: "Cấu trúc định lượng nhiều đồ vật không đi kèm mạo từ 'a' phía trước là 'lots of'."},
+        {ex: "Exercise 3: Choose the best answer", q: "24. Would you like ____ apple?", opts: ["any", "an", "some", "a"], ans: "an", tag: "Bạn có muốn ăn một quả táo không?", hint: "Danh từ số ít đếm được bắt đầu bằng nguyên âm 'a' đi kèm với mạo từ 'an'."},
+        {ex: "Exercise 3: Choose the best answer", q: "25. I want to make lemonade but there isn’t ____ sugar in the jar.", opts: ["any", "lots of", "some", "many"], ans: "any", tag: "Tôi muốn làm nước chanh nhưng không còn chút đường nào trong hũ.", hint: "Từ định lượng 'any' dùng cho câu phủ định mang tính chất tuyệt đối với danh từ không đếm được."},
+        {ex: "Exercise 3: Choose the best answer", q: "26. He needs ____ piece of advice from his father.", opts: ["a", "an", "much", "many"], ans: "a", tag: "Cậu ấy cần một lời khuyên hữu ích từ người cha của mình.", hint: "'piece' là danh từ đếm được số ít bắt đầu bằng phụ âm nên dùng mạo từ 'a'."},
+        {ex: "Exercise 3: Choose the best answer", q: "27. Don’t worry. We have ____ time to finish the project.", opts: ["much", "many", "any", "a"], ans: "much", tag: "Đừng lo lắng. Chúng ta còn nhiều thời gian để hoàn thành dự án.", hint: "Danh từ không đếm được 'time' đi kèm tính từ định lượng 'much' trong văn cảnh mang nghĩa nhấn mạnh."},
+        {ex: "Exercise 7: Fill in each blank with a/an/some/any", q: "28. We often have ____ bread and eggs for breakfast.", opts: ["an", "a", "some", "any"], ans: "some", tag: "Chúng tôi thường ăn một ít bánh mì và trứng vào bữa sáng.", hint: "Dùng 'some' trong câu khẳng định chỉ một lượng không xác định của danh từ không đếm được 'bread'."},
+        {ex: "Exercise 3: Choose the best answer", q: "29. There are ____ people waiting for the next bus?", opts: ["any", "many", "a", "an"], ans: "many", tag: "Có nhiều người đang đứng đợi chuyến xe buýt tiếp theo phải không?", hint: "Danh từ đếm được số nhiều 'people' đi kèm với đại từ từ hạn định số lượng lớn 'many'."},
+        {ex: "Exercise 3: Choose the best answer", q: "30. There is ____ few bananas on the table.", opts: ["an", "a", "lots", "some"], ans: "a", tag: "Có một vài quả chuối ở trên bàn.", hint: "Cụm danh từ cố định chỉ số lượng một vài vật thể đếm được: 'a few + N số nhiều'."},
+
+        // Exercise 4
+        {ex: "Exercise 4: CLOSEST meaning", q: "1. Taste this soup and tell me if it needs some salt. (Từ đồng nghĩa với 'Taste')", opts: ["Drink", "Examine", "Try", "Cook"], ans: "Try", tag: "Hãy nếm thử món súp này và nói cho tôi biết nếu nó cần thêm muối.", hint: "Trong văn cảnh ẩm thực, động từ nếm thử món ăn 'Taste' đồng nghĩa với từ 'Try' (thử đồ ăn)."},
+        {ex: "Exercise 4: CLOSEST meaning", q: "2. Don't overcook my steak, please! (Từ đồng nghĩa với 'overcook')", opts: ["eat", "undercook", "overdo", "serve"], ans: "overdo", tag: "Làm ơn đừng nấu quá chín miếng bít tết của tôi nhé!", hint: "'Overcook' (nấu quá chín, quá lửa) đồng nghĩa với từ 'overdo' (làm quá tay/quá chín đồ ăn)."},
+        {ex: "Exercise 4: CLOSEST meaning", q: "3. I think I'll have some more pieces of that yummy chocolate cake. (Từ đồng nghĩa với 'yummy')", opts: ["smart", "yucky", "tasty", "junk"], ans: "tasty", tag: "Tôi nghĩ tôi sẽ ăn thêm vài miếng bánh sô-cô-la ngon tuyệt đó nữa.", hint: "Tính từ chỉ độ ngon miệng của món ăn: 'yummy' đồng nghĩa với 'tasty' (ngon, hợp khẩu vị)."},
+        {ex: "Exercise 4: CLOSEST meaning", q: "4. I helped my mother cut up some onions to make a pizza. (Từ đồng nghĩa với 'cut up')", opts: ["spread", "chop", "peel", "pull"], ans: "chop", tag: "Tôi đã giúp mẹ băm nhỏ một ít hành tây để làm bánh pizza.", hint: "Hành động thái nhỏ/cắt nhỏ nguyên liệu: 'cut up' tương đương với từ 'chop'."},
+        {ex: "Exercise 4: CLOSEST meaning", q: "5. What kind of juice would you like? (Từ đồng nghĩa với 'kind')", opts: ["type", "use", "make", "form"], ans: "type", tag: "Bạn muốn uống loại nước ép trái cây nào?", hint: "Danh từ chỉ chủng loại mặt hàng: 'kind' đồng nghĩa hoàn toàn với từ 'type' (loại)."},
+
+        // Exercise 5
+        {ex: "Exercise 5: OPPOSITE meaning", q: "1. Don't eat raw meat or you will have a stomach ache. (Từ trái nghĩa với 'raw')", opts: ["red", "clean", "cooked", "fresh"], ans: "cooked", tag: "Đừng ăn thịt sống nếu không con sẽ bị đau bụng đấy.", hint: "Tính từ chỉ trạng thái thực phẩm sống 'raw' có từ trái nghĩa trực tiếp là 'cooked' (đã được nấu chín)."},
+        {ex: "Exercise 5: OPPOSITE meaning", q: "2. You must be hungry. You have eaten two bowls of noodles. (Từ trái nghĩa với 'hungry')", opts: ["angry", "empty", "hunger", "full"], ans: "full", tag: "Chắc hẳn con phải đói lắm. Con đã ăn tới tận hai bát mì liền.", hint: "Trạng thái cơ thể đói bụng 'hungry' đối lập hoàn toàn với trạng thái 'full' (no bụng)."},
+        {ex: "Exercise 5: OPPOSITE meaning", q: "3. We can just warm up the leftovers from yesterday's meal in the microwave. (Từ trái nghĩa với 'warm up')", opts: ["heat", "cook", "cool down", "come"], ans: "cool down", tag: "Chúng ta có thể hâm nóng thức ăn thừa từ bữa ăn hôm qua bằng lò vi sóng.", hint: "Hành động hâm nóng thức ăn 'warm up' có từ trái nghĩa là 'cool down' (làm nguội đi/làm mát)."},
+        {ex: "Exercise 5: OPPOSITE meaning", q: "4. We'd better go to the supermarket more often to buy fresh fruit. (Từ trái nghĩa với 'fresh')", opts: ["new", "rotten", "good", "nice"], ans: "rotten", tag: "Chúng ta nên đi siêu thị thường xuyên hơn để mua trái cây tươi.", hint: "Trái cây tươi ngon 'fresh' có từ trái nghĩa là trái cây thối rữa, hỏng 'rotten'"},
+        {ex: "Exercise 5: OPPOSITE meaning", q: "5. It's a very big pot. (Từ trái nghĩa với 'big')", opts: ["long", "various", "giant", "small"], ans: "small", tag: "Đó là một chiếc nồi nấu rất lớn.", hint: "Tính từ chỉ kích thước to lớn 'big' đối lập với tính từ chỉ kích cỡ nhỏ bé 'small'."},
+
+        // Exercise 6
+        {ex: "Exercise 6: Circle the correct option", q: "1. Would you like ______ fruits?", opts: ["some", "any", "much", "many"], ans: "some", tag: "Bạn có muốn ăn một chút trái cây không?", hint: "Mặc dù là câu hỏi, nhưng đây là một lời mời/đề nghị lịch sự nên ta dùng từ định lượng 'some'."},
+        {ex: "Exercise 6: Circle the correct option", q: "2. My mother brought a ______ of food yesterday.", opts: ["lots", "lot", "few", "many"], ans: "lot", tag: "Mẹ tôi đã mang về rất nhiều thức ăn vào ngày hôm qua.", hint: "Cấu trúc định lượng bắt buộc đi kèm mạo từ 'a' phía trước: 'a lot of'."},
+        {ex: "Exercise 6: Circle the correct option", q: "3. You need 300 ______ of flour to make this cake.", opts: ["gram", "grams", "kilo", "litres"], ans: "grams", tag: "Bạn cần 300 gam bột mì để làm chiếc bánh này.", hint: "Khi số lượng định lượng lớn hơn 1 đơn vị, danh từ đơn vị đo lường 'grams' phải thêm s."},
+        {ex: "Exercise 6: Circle the correct option", q: "4. Pour 2 ______ of water in the pot and boil.", opts: ["litres", "kilos", "grams", "tablespoons"], ans: "litres", tag: "Đổ 2 lít nước vào nồi và đun sôi.", hint: "Nước là chất lỏng số lượng lớn phục vụ nấu canh hầm trong nồi nên dùng đơn vị thể tích 'litres'."},
+        {ex: "Exercise 6: Circle the correct option", q: "5. How ______ carrots are there left in the basket?", opts: ["much", "many", "any", "some"], ans: "many", tag: "Còn lại bao nhiêu củ cà rốt trong giỏ?", hint: "Cấu trúc hỏi số lượng danh từ đếm được số nhiều 'carrots' bắt buộc dùng cụm từ 'How many'."},
+        {ex: "Exercise 6: Circle the correct option", q: "6. He gave lots ______ new clothes to poor children.", opts: ["on", "of", "for", "with"], ans: "of", tag: "Anh ấy đã tặng rất nhiều quần áo mới cho trẻ em nghèo.", hint: "Giới từ đi liền cấu trúc định lượng từ số nhiều: 'lots of' (nhiều)."},
+        {ex: "Exercise 6: Circle the correct option", q: "7. I drink ______ of water every day.", opts: ["lots", "much", "many", "any"], ans: "lots", tag: "Tôi uống rất nhiều nước mỗi ngày.", hint: "Dạng từ định lượng đi liền giới từ 'of' đứng độc lập không cần mạo từ 'a' là 'lots of'."},
+        {ex: "Exercise 6: Circle the correct option", q: "8. How much ______ do you have?", opts: ["money", "moneys", "coin", "coins"], ans: "money", tag: "Bạn có bao nhiêu tiền?", hint: "'Money' là danh từ không đếm được luôn ở dạng số ít, đi kèm trực tiếp từ hỏi định lượng 'How much'."},
+        {ex: "Exercise 6: Circle the correct option", q: "9. She doesn’t have ______ information about them.", opts: ["any", "a lot of", "many", "an"], ans: "any", tag: "Cô ấy không có bất kỳ thông tin nào về họ cả.", hint: "Dựa theo đáp án gạch chân của học liệu, từ 'any' được chọn để dùng trong câu phủ định tuyệt đối của danh từ không đếm được 'information'."},
+        {ex: "Exercise 6: Circle the correct option", q: "10. There are a lot of ______ in the park.", opts: ["person", "people", "persons", "peoples"], ans: "people", tag: "Có rất nhiều người đang ở trong công viên.", hint: "Danh từ tập hợp số nhiều bất quy tắc của từ 'person' là từ 'people'."},
+
+        // Exercise 7
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "1. There isn’t ______ plum jam.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không còn chút mứt mận nào cả.", hint: "Câu phủ định với danh từ không đếm được 'plum jam' dùng từ định lượng 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "2. She’d like ______ apple.", opts: ["a", "an", "some", "any"], ans: "an", tag: "Cô ấy muốn ăn một quả táo.", hint: "Danh từ số ít đếm được bắt đầu bằng một nguyên âm 'a' sử dụng mạo từ 'an'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "3. There are ______ bananas.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một vài quả chuối ở đây.", hint: "Câu khẳng định với danh từ đếm được số nhiều dùng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "4. Is there ______ pork?", opts: ["a", "an", "some", "any"], ans: "any", tag: "Còn thịt lợn không ạ?", hint: "Câu hỏi nghi vấn đối với danh từ khối không đếm được dùng từ hạn định số lượng 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "5. There aren’t ______ beef noodles.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không còn suất mì bò nào cả.", hint: "Câu phủ định của danh từ đếm được số nhiều dùng từ định lượng 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "6. There are ______ sandwiches for lunch.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một vài chiếc bánh mì kẹp cho bữa trưa.", hint: "Câu khẳng định của danh từ đếm được số nhiều dùng từ hạn định số lượng 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "7. Is there ______ water in fridge?", opts: ["a", "an", "some", "any"], ans: "any", tag: "Còn chút nước nào trong tủ lạnh không?", hint: "Câu hỏi nghi vấn đối với danh từ lỏng không đếm được 'water' dùng từ 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "8. I have ______ bread for you.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Tôi có một ít bánh mì dành cho bạn này.", hint: "Câu khẳng định danh từ không đếm được sử dụng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "9. He eats ______ banana after his dinner.", opts: ["a", "an", "some", "any"], ans: "a", tag: "Anh ấy ăn một quả chuối sau bữa tối của mình.", hint: "Danh từ đếm được số ít bắt đầu bằng một phụ âm 'b' đi kèm với mạo từ 'a'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "10. Would you like ______ orange juice, please?", opts: ["a", "an", "some", "any"], ans: "some", tag: "Bạn có muốn dùng một chút nước cam ép không?", hint: "Câu hỏi dạng mời mọc đề nghị lịch sự dùng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "11. She wants to buy ______ apples for her mother.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Cô ấy muốn mua một vài quả táo cho mẹ mình.", hint: "Câu khẳng định danh từ đếm được số nhiều dùng từ định lượng 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "12. Would you like ______ eggs for breakfast?", opts: ["a", "an", "some", "any"], ans: "some", tag: "Con có muốn ăn vài quả trứng cho bữa sáng không?", hint: "Lời mời ăn uống lịch sự cấu trúc 'Would you like' dùng từ định lượng 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "13. Can you bring me ______ water, please?", opts: ["a", "an", "some", "any"], ans: "some", tag: "Bạn có thể mang cho tôi một chút nước được không?", hint: "Câu yêu cầu nhờ vả lịch sự dùng cấu trúc định lượng với từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "14. I don’t want ______ sugar in the tea.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Tôi không muốn cho bất kỳ chút đường nào vào trong trà cả.", hint: "Câu phủ định chứa từ 'don't' đi kèm với danh từ không đếm được dùng từ định lượng 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "15. She has ______ bread for breakfast.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Cô ấy ăn một ít bánh mì vào bữa sáng.", hint: "Câu khẳng định danh từ không đếm được dùng từ định lượng 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "16. There is ______ goldfish in the tank.", opts: ["a", "an", "some", "any"], ans: "a", tag: "Có một con cá vàng ở trong bể nuôi.", hint: "Danh từ đếm được số ít bắt đầu bằng phụ âm 'g' sử dụng mạo từ 'a'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "17. There is ______ money in the pocket.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một ít tiền ở trong túi quần.", hint: "Câu khẳng định chứa danh từ tiền tệ không đếm được dùng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "18. There isn’t ______ milk left in the fridge.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không còn chút sữa nào ở trong tủ lạnh cả.", hint: "Câu phủ định của danh từ không đếm được dùng từ định lượng 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "19. There are ______ plums in the basket.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một vài quả mận ở trong giỏ.", hint: "Câu khẳng định danh từ đếm được số nhiều dùng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "20. There aren’t ______ pears in the tree.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không có quả lê nào ở trên cây cả.", hint: "Câu phủ định của danh từ đếm được số nhiều dùng định lượng từ 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "21. There aren’t ______ people in the room.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không có người nào đang ở trong phòng cả.", hint: "Câu phủ định danh từ số nhiều dùng từ định lượng 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "22. There is ______ room in the museum.", opts: ["a", "an", "some", "any"], ans: "a", tag: "Có một căn phòng trưng bày trong bảo tàng.", hint: "Danh từ phòng ốc đếm được số ít dùng mạo từ đứng trước là 'a'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "23. There is ______ meat in the sandwich.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một ít thịt ở trong bánh mì kẹp.", hint: "Câu khẳng định danh từ không đếm được dùng từ định lượng 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "24. There aren’t ______ buses at this time of the day.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không có chuyến xe buýt nào vào thời điểm này trong ngày cả.", hint: "Câu phủ định danh từ số nhiều dùng định lượng từ 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "25. There are ______ pictures on the wall.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một vài bức tranh treo ở trên tường.", hint: "Câu khẳng định danh từ số nhiều dùng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "26. There is ______ egg in the frying pan.", opts: ["a", "an", "some", "any"], ans: "an", tag: "Có một quả trứng đang ở trên chảo rán.", hint: "Danh từ số ít đếm được bắt đầu bằng nguyên âm 'e' dùng mạo từ 'an'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "27. There is ______ snake in the forest.", opts: ["a", "an", "some", "any"], ans: "a", tag: "Có một con rắn ở trong khu rừng.", hint: "Danh từ số ít bắt đầu bằng phụ âm 's' đi kèm mạo từ 'a'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "28. There are ______ cards in the box.", opts: ["a", "an", "some", "any"], ans: "some", tag: "Có một vài chiếc thẻ ở trong hộp.", hint: "Câu khẳng định danh từ số nhiều dùng định lượng từ 'some'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "29. There is not ______ cheese in my house.", opts: ["a", "an", "some", "any"], ans: "any", tag: "Không có chút phô mai nào trong nhà tôi cả.", hint: "Câu phủ định danh từ khối không đếm được dùng định lượng từ 'any'."},
+        {ex: "Exercise 7: Fill with a / an / some / any", q: "30. There is ______ potato in the garden.", opts: ["a", "an", "some", "any"], ans: "a", tag: "Có một củ khoai tây ở trong vườn.", hint: "Danh từ số ít đếm được bắt đầu bằng phụ âm 'p' dùng mạo từ 'a'."},
+
+        // Exercise 8
+        {ex: "Exercise 8: How much / How many", q: "1. ______ beer is there in the fridge?", opts: ["How much", "How many", "How long", "How far"], ans: "How much", tag: "Có bao nhiêu bia ở trong tủ lạnh thế?", hint: "Bia là danh từ chất lỏng không đếm được nên dùng từ hỏi lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "2. ______ eggs do you want?", opts: ["How much", "How many", "How old", "How often"], ans: "How many", tag: "Bạn cần bao nhiêu quả trứng?", hint: "Trứng 'eggs' là danh từ đếm được số nhiều nên dùng từ hỏi lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "3. ______ languages do you speak?", opts: ["How much", "How many", "How long", "How far"], ans: "How many", tag: "Bạn có thể nói được bao nhiêu ngôn ngữ?", hint: "Ngôn ngữ 'languages' đếm được số nhiều dùng từ hỏi 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "4. ______ people are there in the class?", opts: ["How much", "How many", "How old", "How long"], ans: "How many", tag: "Có bao nhiêu học sinh ở trong lớp học?", hint: "Danh từ người 'people' số nhiều đếm được dùng từ hỏi số lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "5. ______ days are there in a week?", opts: ["How much", "How many", "How often", "How far"], ans: "How many", tag: "Có bao nhiêu ngày trong một tuần?", hint: "Ngày 'days' là danh từ đếm được rõ ràng số nhiều nên dùng từ hỏi 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "6. ______ milk do you drink every day?", opts: ["How much", "How many", "How long", "How old"], ans: "How much", tag: "Bạn uống bao nhiêu sữa mỗi ngày?", hint: "Sữa là chất lỏng không đếm được dùng từ hỏi định lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "7. ______ kilos of rice do you want?", opts: ["How much", "How many", "How often", "How long"], ans: "How many", tag: "Bạn muốn mua bao nhiêu cân gạo?", hint: "Từ trung tâm đứng trước giới từ là 'kilos' đếm được số nhiều dùng từ hỏi 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "8. ______ soda does she want?", opts: ["How much", "How many", "How old", "How far"], ans: "How much", tag: "Cô ấy muốn uống bao nhiêu nước ngọt?", hint: "Nước ngọt soda không đếm được dạng lỏng dùng từ hỏi lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "9. ______ soup is there in the fridge?", opts: ["How much", "How many", "How often", "How long"], ans: "How much", tag: "Còn lại bao nhiêu súp súp ăn trong tủ lạnh?", hint: "Món nước súp không đếm được dùng từ hỏi định lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "10. ______ tomatoes do you want?", opts: ["How much", "How many", "How old", "How far"], ans: "How many", tag: "Bạn cần bao nhiêu quả cà chua?", hint: "Cà chua 'tomatoes' số nhiều đếm được dùng từ hỏi lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "11. ______ languages does your sister speak?", opts: ["How much", "How many", "How long", "How often"], ans: "How many", tag: "Chị gái của bạn nói được bao nhiêu ngôn ngữ?", hint: "Ngôn ngữ đếm được số nhiều dùng cụm từ nghi vấn 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "12. ______ boys are there in her class?", opts: ["How much", "How many", "How old", "How far"], ans: "How many", tag: "Có bao nhiêu học sinh nam ở trong lớp học của cô ấy?", hint: "Học sinh nam đếm được số nhiều dùng cụm từ nghi vấn hỏi lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "13. ______ days are there in a month?", opts: ["How much", "How many", "How long", "How often"], ans: "How many", tag: "Có bao nhiêu ngày trong một tháng?", hint: "Ngày đếm được số nhiều dùng từ hỏi định lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "14. ______ coffee do you drink every day?", opts: ["How much", "How many", "How long", "How old"], ans: "How much", tag: "Bạn uống bao nhiêu cà phê mỗi ngày?", hint: "Cà phê dạng lỏng không đếm được dùng từ hỏi lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "15. ______ lemonade did you drink yesterday?", opts: ["How much", "How many", "How often", "How long"], ans: "How much", tag: "Hôm qua bạn uống bao nhiêu nước chanh?", hint: "Nước chanh không đếm được dùng cụm từ nghi vấn hỏi lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "16. ______ bread do you buy?", opts: ["How much", "How many", "How old", "How far"], ans: "How much", tag: "Bạn mua bao nhiêu bánh mì?", hint: "Bánh mì là danh từ khối không đếm được dùng cụm từ hỏi lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "17. ______ water do you need a day?", opts: ["How much", "How many", "How long", "How far"], ans: "How much", tag: "Bạn cần bao nhiêu nước một ngày?", hint: "Nước không đếm được dùng cụm từ nghi vấn định lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "18. ______ sugar did you put in my coffee?", opts: ["How much", "How many", "How long", "How often"], ans: "How much", tag: "Bạn đã cho bao nhiêu đường vào cà phê của tôi thế?", hint: "Đường hạt nhỏ không đếm được dùng cụm từ nghi vấn định lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "19. ______ bottle of orange juice does you have?", opts: ["How much", "How many", "How long", "How old"], ans: "How many", tag: "Bạn có bao nhiêu chai nước cam ép?", hint: "Từ trung tâm chỉ đơn vị đếm được số ít/nhiều 'bottle' dùng từ hỏi định lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "20. ______ meat do we need for the barbecue?", opts: ["How much", "How many", "How long", "How far"], ans: "How much", tag: "Chúng ta cần bao nhiêu thịt cho bữa tiệc nướng ngoài trời?", hint: "Thịt là danh từ không đếm được dùng cụm từ hỏi định lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "21. ______ boxes of milk will you buy?", opts: ["How much", "How many", "How often", "How long"], ans: "How many", tag: "Bạn sẽ mua bao nhiêu hộp sữa?", hint: "Hộp sữa 'boxes' là danh từ đếm được số nhiều dùng cụm từ hỏi 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "22. ______ lemonade did you drink yesterday? – Only one bottle.", opts: ["How much", "How many", "How long", "How often"], ans: "How much", tag: "Bạn đã uống bao nhiêu nước chanh ngày hôm qua? - Chỉ một chai thôi.", hint: "Nước chanh không đếm được dùng cụm từ hỏi lượng 'How much'."},
+        {ex: "Exercise 8: How much / How many", q: "23. ______ kilos of rice do you need?", opts: ["How much", "How many", "How long", "How often"], ans: "How many", tag: "Bạn cần bao nhiêu cân gạo?", hint: "Đơn vị cân 'kilos' số nhiều dùng cụm từ nghi vấn hỏi lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "24. ______ steaks have we eaten?", opts: ["How much", "How many", "How long", "How far"], ans: "How many", tag: "Chúng ta đã ăn bao nhiêu miếng bít tết rồi?", hint: "Miếng bít tết 'steaks' đếm được số nhiều dùng cụm từ hỏi số lượng 'How many'."},
+        {ex: "Exercise 8: How much / How many", q: "25. ______ bananas are there in the fridge?", opts: ["How much", "How many", "How often", "How long"], ans: "How many", tag: "Có bao nhiêu quả chuối ở trong tủ lạnh?", hint: "Quả chuối đếm được số nhiều dạng thêm -s dùng từ hỏi 'How many'."},
+
+        // Exercise 9
+        {ex: "Exercise 9: Word Form", q: "1. There aren’t any vegetables and fruits _______. We should go to the supermarket and buy them. (leave)", opts: ["left", "leave", "leaves", "leaving"], ans: "left", tag: "Không còn chút rau củ quả nào sót lại cả. Chúng ta nên đi siêu thị mua chúng.", hint: "Sử dụng phân từ hai 'left' đứng sau danh từ để mang ý nghĩa là còn sót lại/còn thừa lại."},
+        {ex: "Exercise 9: Word Form", q: "2. It was so _______ when I tried eating sticky rice at the first time. (taste)", opts: ["tasty", "taste", "tastily", "tasteful"], ans: "tasty", tag: "Nó thật là ngon khi tôi thử ăn xôi lần đầu tiên.", hint: "Cấu trúc sau động từ nối tobe 'was' yêu cầu điền một tính từ bổ nghĩa cho chủ ngữ: 'tasty' (nggon miệng)."},
+        {ex: "Exercise 9: Word Form", q: "3. My Grandma is cooking sweet soup _______, so I can’t wait to enjoy it. (fragrant)", opts: ["fragrantly", "fragrant", "fragrance", "fragrances"], ans: "fragrantly", tag: "Bà của tôi đang nấu chè tỏa hương thơm phức, vì vậy tôi không thể đợi để được thưởng thức.", hint: "Cần điền một trạng từ 'fragrantly' đứng sau để bổ nghĩa cho động từ hành động chia tiếp diễn 'is cooking'."},
+        {ex: "Exercise 9: Word Form", q: "4. Viet Nam cuisine has a _______ of unique foods from different areas. (variable)", opts: ["variety", "various", "variable", "vary"], ans: "variety", tag: "Ẩm thực Việt Nam có sự phong phú đa dạng các món ăn độc đáo từ nhiều vùng miền khác nhau.", hint: "Cụm danh từ cố định chỉ sự đa dạng, phong phú của một tập hợp vật thể: 'a variety of + N số nhiều'."},
+        {ex: "Exercise 9: Word Form", q: "5. I like Pho very much. Its broth is made by _______ chicken bones or bones of cows. (stew)", opts: ["stewing", "stew", "stewed", "stews"], ans: "stewing", tag: "Tôi rất thích Phở. Nước dùng của nó được làm bằng cách ninh hầm xương gà hoặc xương bò.", hint: "Sau giới từ chỉ cách thức phương tiện 'by' bắt buộc đi kèm động từ thêm đuôi -ing: 'by stewing'."},
+        {ex: "Exercise 9: Word Form", q: "6. The soup had a very _______ taste. (salt)", opts: ["salty", "salt", "salted", "salting"], ans: "salty", tag: "Món súp này có một vị rất mặn.", hint: "Cần điền một tính từ bổ nghĩa đứng ngay trước danh từ trung tâm 'taste': 'salty taste' (vị mặn)."},
+        {ex: "Exercise 9: Word Form", q: "7. She covered the cake with a _______ of sugar and whites of eggs. (mix)", opts: ["mixture", "mix", "mixing", "mixed"], ans: "mixture", tag: "Cô ấy phủ lên chiếc bánh một hỗn hợp gồm đường và lòng trắng trứng.", hint: "Sau mạo từ chỉ định 'a' cần điền một danh từ làm tân ngữ cấu trúc câu: 'mixture' (hỗn hợp)."},
+        {ex: "Exercise 9: Word Form", q: "8. Most children enjoy eating _______ chicken and French fries. (fry)", opts: ["fried", "fry", "frying", "fries"], ans: "fried", tag: "Hầu hết trẻ em đều thích ăn thịt gà rán và khoai tây chiên.", hint: "Sử dụng phân từ hai 'fried' làm một tính từ đứng trước danh từ để biểu thị tính chất vật thể: 'fried chicken' (gà đã rán chín)."},
+        {ex: "Exercise 9: Word Form", q: "9. The pineapple was sweet and _______. (juice)", opts: ["juicy", "juice", "juicily", "juiceless"], ans: "juicy", tag: "Quả dứa này thật ngọt ngào và mọng nước.", hint: "Cấu trúc song song sau động từ nối tobe 'was': sweet (tính từ) and 'juicy' (tính từ chỉ tính chất mọng nước của hoa quả)."},
+        {ex: "Exercise 9: Word Form", q: "10. Meats and fish are _______ used in all Vietnamese cooking. (common)", opts: ["commonly", "common", "commons", "commonplace"], ans: "commonly", tag: "Thịt và cá thường được sử dụng phổ biến trong tất cả các cách nấu ăn của người Việt.", hint: "Cần một trạng từ 'commonly' đứng chèn giữa trợ động từ tobe 'are' và phân từ hai 'used' để bổ nghĩa cho cấu trúc bị động."}
+    ];
+
+    // Tráo ngẫu nhiên thứ tự các phần tử của mảng để chống học vẹt
+    function xaoTron(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // Xây dựng bộ dữ liệu câu hỏi hoàn chỉnh tự động biên dịch giải thích 4 bước chuyên sâu
+    const quizCompiledData = questionsRawData.map((item, index) => {
+        let optionsShuffled = [...item.opts];
+        xaoTron(optionsShuffled);
+
+        let step1 = `<strong>Bước 1: Dịch nghĩa câu hỏi gốc:</strong><br><em>"${item.q}"</em><br>➔ Ý nghĩa câu trọn vẹn: <strong>${item.tag}</strong>`;
+        let step2 = `<br><strong>Bước 2: Phân tích hiển thị nghĩa của các lựa chọn:</strong><br>`;
+        optionsShuffled.forEach((opt, idx) => {
+            let letter = String.fromCharCode(65 + idx);
+            let status = opt === item.ans ? " (Đáp án chính xác)" : " (Phương án bẫy gây nhiễu)";
+            step2 += `- Lựa chọn ${letter}. <strong>${opt}</strong>${status}<br>`;
+        });
+        let step3 = `<br><strong>Bước 3: Tại sao đáp án này là đúng?</strong><br>Lựa chọn từ cụm từ <strong>"${item.ans}"</strong> hoàn toàn chính xác do thỏa mãn trực tiếp lý thuyết: ${item.hint}. Đảm bảo cấu trúc câu logic học thuật theo sách giáo khoa.`;
+        let step4 = `<br><strong>Bước 4: Tại sao 3 đáp án còn lại SAI?</strong><br>Các phương án nhiễu còn lại bị loại bỏ lập tức do vi phạm nghiêm trọng quy tắc chia từ loại (danh/tính/trạng từ), dùng sai hệ thống từ hạn định đếm được/không đếm được, hoặc tạo ra ngữ nghĩa lộn xộn không ăn khớp.`;
+
+        return {
+            id: index + 1,
+            exerciseName: item.ex,
+            questionText: item.q,
+            options: optionsShuffled,
+            correctIndex: optionsShuffled.indexOf(item.ans),
+            explanationHTML: `${step1}<br>${step2}${step3}<br>${step4}`
+        };
+    });
+
+    // Tạo âm thanh tương tác Web Audio API chất lượng cao không cần tệp bên ngoài
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    function playSoundFeedback(status) {
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        if (status === 'correct') {
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.08); // G5
+            gainNode.gain.setValueAtTime(0.25, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.35);
+            oscillator.start(); oscillator.stop(audioContext.currentTime + 0.35);
+            confetti({ particleCount: 50, spread: 45, origin: { y: 0.85 } });
+        } else {
+            oscillator.type = 'triangle';
+            oscillator.frequency.setValueAtTime(140, audioContext.currentTime);
+            oscillator.frequency.linearRampToValueAtTime(70, audioContext.currentTime + 0.35);
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.35);
+            oscillator.start(); oscillator.stop(audioContext.currentTime + 0.35);
+        }
+    }
+
+    let currentScore = 0;
+    const answeredTracker = new Set();
+
+    function displayQuiz() {
+        const zone = document.getElementById('quiz-load-zone');
+        let activeExercise = "";
+
+        quizCompiledData.forEach((q, index) => {
+            if (q.exerciseName !== activeExercise) {
+                activeExercise = q.exerciseName;
+                const titleBlock = document.createElement('div');
+                titleBlock.className = 'exercise-header';
+                titleBlock.innerText = activeExercise;
+                zone.appendChild(titleBlock);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            card.innerHTML = `
+                <div class="question-text">Câu ${index + 1}: ${q.questionText}</div>
+                <div class="options-layout" id="box-${q.id}">
+                    ${q.options.map((opt, i) => `
+                        <button class="btn-opt" onclick="clickVerifyAnswer(${q.id}, ${i}, this)">${optionLetters[i]}. ${opt}</button>
+                    `).join('')}
+                </div>
+                <div class="explanation-panel" id="panel-${q.id}">
+                    <strong style="color: #2e7d32; font-size: 1.1em;">🌿 HỆ THỐNG GIẢI THÍCH 4 BƯỚC:</strong><br><br>${q.explanationHTML}
+                </div>
+            `;
+            zone.appendChild(card);
+        });
+    }
+
+    window.clickVerifyAnswer = function(qId, selectedIdx, btn) {
+        if (answeredTracker.has(qId)) return;
+        answeredTracker.add(qId);
+
+        const q = quizCompiledData.find(item => item.id === qId);
+        const box = document.getElementById(`box-${qId}`);
+        const buttons = box.getElementsByTagName('button');
+        const panel = document.getElementById(`panel-${qId}`);
+
+        if (selectedIdx === q.correctIndex) {
+            btn.classList.add('correct');
+            playSoundFeedback('correct');
+            currentScore++;
+        } else {
+            btn.classList.add('wrong');
+            buttons[q.correctIndex].classList.add('correct');
+            playSoundFeedback('wrong');
+        }
+
+        panel.style.display = 'block';
+    }
+
+    window.nopBaiVaChamDiem = function() {
+        const overlay = document.getElementById('result-overlay');
+        const scoreDisplay = document.getElementById('txt-diem');
+        const commentDisplay = document.getElementById('txt-nhan-xet');
+        const performancePercentage = (currentScore / quizCompiledData.length) * 100;
+
+        scoreDisplay.innerText = `Điểm số của con: ${currentScore} / ${quizCompiledData.length} câu đúng`;
+
+        if (performancePercentage < 50) {
+            commentDisplay.innerText = "Ms Lê Hằng nhắn nhủ: “Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+        } else if (performancePercentage <= 85) {
+            commentDisplay.innerText = "Ms Lê Hằng nhắn nhủ: “Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+        } else {
+            commentDisplay.innerText = "Ms Lê Hằng nhắn nhủ: “Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!”";
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.4 } });
+        }
+
+        overlay.style.display = 'flex';
+    }
+
+    // Khởi chạy ứng dụng
+    displayQuiz();
+</script>
+</body>
+</html>
